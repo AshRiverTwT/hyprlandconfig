@@ -1,0 +1,61 @@
+ A noob's guide to install fitgirl repacks on linux
+Guide
+
+Note: i am using pop os which is ubuntu based so this method might work for u it might won't, it works for me but you can always try also i am not a linux power user myself this guide is a compiled version of many many threads and articles i used to make it work out as there is not a single compiled guide available online i thought people might need especially those who are new to linux and linux gaming like me.
+
+Arch based users can try protonfit i don't know if it works as i was't just smart enough to calibrate it according to my distro. This method too might work for you but I don't know anything about arch edit: works for arch users aswell, ofc i am not certain abt it, it may depend user to user
+Prerequisite
+
+Download and install Wine, Lutris , and Winetricks according to your distro, after installing wine configure it by
+
+wine --version
+
+once installed open wine cmd using wine cmd and execute these following commands to check whether you have %temp% in ur path
+
+Z:\home\(your_username)>echo %temp%
+
+C:\users\(your_username)\Temp> --> this is not a command its the output  
+
+Fitrgirl repacks use %temp% while decompressing games without this setup will throw error about permission denied to create file something
+
+After that use winecfg and change the wine windows version to windows xp as fitgirl setup usually hangs on a certain point due to admin permission using windows xp will hopefully solve it (its mentioned in fitgirl website in troubleshooting section)
+
+here the initials done now comes the actual installation
+Installation
+
+> cd to the directory in which u downloaded the repack and use wine setup.exe to run the setup
+
+EDIT2: Under WINE the full-screen background takes over the desktop completely, so that no other program (including the installer window, or even native Linux apps running side by side) can’t be used. The solution to this is to open winecfg -> Graphics tab -> check Emulate a virtual desktop. Keep this option off by default use only if ur installer doesn't load after loading background/wallpaper as mentioned above (not all fitgirl repacks are like this)
+
+> tick limit installer to use 2gb ram if available
+
+> Installer default folder path will be "C:\Games\Game_name" do not change it, your games will be stored in "/home/<YOUR_USERNAME>/.wine/drive_c/Games/" you will later need this to trouble shoot ur games
+
+> untick create desktop option to avoid any complications in future
+
+> now installer will ask whether to update and install c++redsit || physx || .NET i would recommend to tick that as it will installs those once game unpacking is done anyway (note sometimes setup is not able to download files and crashes if this happens untick those options and launch the setup again, u can later install those by using winetricks)
+
+EDIT: Do not tick update direct x, wine use dxvk which does the same, it won't give u any problem in game installation but directx itself won't install
+
+You can always download different versions of dxd9 etc from wine libraries or wintricks
+
+> now installer will start unpacking files, fitgirls installation can take more than 7 hours! to install if you have a laptop make sure ur power settings is set to never to sleep/suspend, also if u have a low end laptop/pc i would recommend to set screen timeout to never as if setup gets freezed between installation u won't be stuck on lock screen
+
+Once installation is done you can launch games using lutris (u can change the windows version now once the installation is done as lutris will use wine too to run the games)
+Using lutris to launch games
+
+> go to add new game
+
+> browse the executable which is usually in /home/<your_username>/.wine/drive_c/Games/game_name
+
+lutris settings may vary to launch the game sometimes u have to turn on Fsync to be able to launch the game
+
+if ur game throws error of missing .net framework u can install it using winetricks, i would recommend installing 3.5 and latest version as some games use old .NET version to run
+Troubleshooting ur game:
+
+Visit https://fitgirl-repacks.site/repacks-troubleshooting/ for any error related to repacks most probably you wi find your solution there only
+
+Else try any windows tutorial abt trouble shooting game it might work in wine for example i used this tutorial for arkham asylum "could not load file directx.direct3d" error
+
+That's it, thanks for reading till the end, i hope it works out for you too
+740
